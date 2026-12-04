@@ -1,3 +1,4 @@
+ 
 
 pipeline {
     agent any
@@ -32,6 +33,13 @@ pipeline {
         stage('Package') {
             steps {
                 sh 'mvn package -DskipTests'
+            }
+        }
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh 'mvn sonar:sonar -Dsonar.projectKey=backend -Dsonar.projectName=backend'
+                }
             }
         }
 
