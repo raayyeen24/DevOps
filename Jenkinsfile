@@ -36,13 +36,12 @@ pipeline {
             }
         }
         stage('SonarQube Analysis') {
-            steps {
-                withSonarQubeEnv('SonarQube') {
-                    sh 'mvn sonar:sonar -Dsonar.projectKey=backend -Dsonar.projectName=backend'
-                }
-            }
+    steps {
+        withSonarQubeEnv('SonarQube') {
+            sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar -Dsonar.projectKey=backend -Dsonar.projectName=backend'
         }
-
+    }
+}
         stage('Docker Build') {
             steps {
                 sh 'docker build -t backend-app:latest -f backend/Dockerfile .'
@@ -51,7 +50,7 @@ pipeline {
 
         stage('Docker Push') {
             steps {
-                withCredentials([usernamePassword(
+               withCredentials([usernamePassword(
                     credentialsId: 'dockerhub-creds',
                     usernameVariable: 'DOCKERHUB_USER',
                     passwordVariable: 'DOCKERHUB_TOKEN'
